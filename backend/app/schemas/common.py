@@ -1,9 +1,10 @@
 from decimal import Decimal
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, PlainSerializer, Strict, StringConstraints
+from pydantic import AfterValidator, BaseModel, ConfigDict, PlainSerializer, Strict, StringConstraints
 
 from app.core.money import to_cents
+from app.core.us_states import normalize_state_code
 
 
 class RequestModel(BaseModel):
@@ -20,3 +21,6 @@ StrictInt = Annotated[int, Strict()]
 
 # Text with surrounding whitespace removed (so "   " fails a min_length=1 check).
 Trimmed = Annotated[str, StringConstraints(strip_whitespace=True)]
+
+# A US state code, normalised to upper case ("ca" -> "CA"); used in bodies and query strings.
+StateCode = Annotated[str, AfterValidator(normalize_state_code)]

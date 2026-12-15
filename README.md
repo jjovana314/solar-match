@@ -30,6 +30,29 @@ Rules that always hold, enforced by the backend (not the UI) and covered by `bac
   Nonsense input (0 kW, negative or sub-cent prices, `true` as a number, unknown fields) is refused
   with a 422 naming the field. CHECK constraints back this up in the database.
 
+## Run everything with Docker
+
+```bash
+cp .env.example .env          # set POSTGRES_PASSWORD and SECRET_KEY
+docker compose up --build     # add -d to run in the background
+```
+
+| Service | What it is | URL |
+| --- | --- | --- |
+| `frontend` | Vue build served by nginx; proxies `/api` to the backend | http://localhost:8080 |
+| `backend` | FastAPI; runs `alembic upgrade head` on every start | http://localhost:8000/docs |
+| `db` | PostgreSQL 18, data in the `db-data` volume (not exposed to the host) | — |
+
+```bash
+docker compose logs -f backend               # follow backend logs
+docker compose exec db psql -U solar_match   # SQL shell
+docker compose up -d --build backend         # rebuild after backend changes
+docker compose down                          # stop (data is kept)
+docker compose down -v                       # stop and delete the database volume
+```
+
+For day-to-day development with hot reload, run the backend and frontend locally as below.
+
 ### Backend
 
 All backend commands run from `backend/`:

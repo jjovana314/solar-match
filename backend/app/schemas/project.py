@@ -3,26 +3,18 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.core.enums import US_STATES, ProjectStatus, QuoteStatus, RoofType
+from app.core.enums import ProjectStatus, QuoteStatus, RoofType
 from app.models import Project, User
-from app.schemas.common import Money, RequestModel, Trimmed
+from app.schemas.common import Money, RequestModel, StateCode, Trimmed
 
 
 class ProjectCreate(RequestModel):
     street_address: Trimmed = Field(min_length=1, max_length=255)
     zip_code: Trimmed = Field(pattern=r"^\d{5}(-\d{4})?$")
-    state: Trimmed = Field(description="Two-letter US state code, e.g. CA")
+    state: StateCode = Field(description="Two-letter US state code, e.g. CA")
     monthly_bill: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
     roof_type: RoofType
     note: Trimmed | None = Field(default=None, max_length=2000)
-
-    @field_validator("state")
-    @classmethod
-    def valid_state(cls, v: str) -> str:
-        v = v.upper()
-        if v not in US_STATES:
-            raise ValueError("must be a two-letter US state code, e.g. CA")
-        return v
 
     @field_validator("note")
     @classmethod

@@ -1,9 +1,11 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Query, status
+from pydantic import BeforeValidator
 
 from app.api.deps import CurrentUser, Homeowner, Installer, SessionDep
 from app.core.enums import UserRole
+from app.schemas.common import StateCode
 from app.schemas.project import ProjectCreate, ProjectForInstaller, ProjectRead
 from app.schemas.quote import QuoteForHomeowner, QuoteIn, QuoteRead
 from app.services import projects as project_service
@@ -12,9 +14,11 @@ from app.services.projects import QuoteSort
 
 router = APIRouter(prefix="/projects", tags=["projects"])
 
-StateCode = Annotated[
-    str | None,
-    Query(pattern=r"^[A-Za-z]{2}$", description="Two-letter US state code, e.g. CA"),
+# "?state=" (empty) means all states; anything else must be a known state code.
+StateFilter = Annotated[
+    StateCode | None,
+    BeforeValidator(lambda v: v or None),
+    Query(description="Two-letter US state code, e.g. CA"),
 ]
 
 
@@ -43,8 +47,8 @@ def project_quotes(
 
 
 @router.get("/open")
-def open_projects(db: SessionDep, user: Installer, state: StateCode = None) -> list[ProjectForInstaller]:
-    projects = project_service.list_open_projects(db, state.upper() if state else None)
+def open_projects(db: SessionDep, user: Installer, state: StateFilter = None) -> list[ProjectForInstaller]:
+    projects = project_service.list_open_projects(db, state)
     return [ProjectForInstaller.from_project(p, user) for p in projects]
 
 

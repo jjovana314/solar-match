@@ -1,0 +1,61 @@
+# Whole stack: PostgreSQL, FastAPI backend and the Vue SPA served by nginx.
+#   cp .env.example .env   # then set SECRET_KEY and POSTGRES_PASSWORD
+#   docker compose up --build
+# App: http://localhost:8080   API docs: http://localhost:8000/docs
+
+name: solar-match
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: solar_match
+      POSTGRES_USER: solar_match
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      # Postgres 18 images keep data under /var/lib/postgresql/<version>/...
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U solar_match -d solar_match"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # Not published to the host: only the backend needs it. Uncomment to connect locally:
+    ports:
+      - "5433:5432"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://solar_match:${POSTGRES_PASSWORD}@db:5432/solar_match
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  db-data:
