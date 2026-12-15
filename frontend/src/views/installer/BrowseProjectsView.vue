@@ -3,7 +3,8 @@ import { onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { projectsApi } from '@/api/projects'
 import type { InstallerProject } from '@/api/types'
-import { US_STATES, errorMessage, formatDate, formatMoney, roofLabel } from '@/utils/format'
+import StateSelect from '@/components/StateSelect.vue'
+import { errorMessage, formatDate, formatMoney, roofLabel } from '@/utils/format'
 
 const route = useRoute()
 const router = useRouter()
@@ -46,10 +47,13 @@ watch(state, (s) => {
 
     <div class="toolbar">
       <label for="state-filter" class="muted small">State</label>
-      <select id="state-filter" v-model="state" class="state-select">
-        <option value="">All states</option>
-        <option v-for="s in US_STATES" :key="s.code" :value="s.code">{{ s.name }}</option>
-      </select>
+      <StateSelect
+        id="state-filter"
+        v-model="state"
+        class="state-select"
+        placeholder="All states"
+        allow-empty
+      />
       <span v-if="!loading && !error" class="muted small result-count">
         {{ projects.length }} open {{ projects.length === 1 ? 'project' : 'projects' }}
       </span>

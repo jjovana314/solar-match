@@ -4,7 +4,8 @@ import { RouterLink, useRouter } from 'vue-router'
 import { ApiError } from '@/api/client'
 import { projectsApi } from '@/api/projects'
 import type { RoofType } from '@/api/types'
-import { ROOF_TYPES, US_STATES, errorMessage } from '@/utils/format'
+import StateSelect from '@/components/StateSelect.vue'
+import { ROOF_TYPES, errorMessage } from '@/utils/format'
 
 const router = useRouter()
 
@@ -78,10 +79,7 @@ async function submit() {
         </div>
         <div class="field" :class="{ 'has-error': fieldErrors.state }">
           <label for="state">State</label>
-          <select id="state" v-model="form.state" required>
-            <option value="" disabled>Select a state</option>
-            <option v-for="s in US_STATES" :key="s.code" :value="s.code">{{ s.name }}</option>
-          </select>
+          <StateSelect id="state" v-model="form.state" placeholder="Select a state" required />
           <span v-if="fieldErrors.state" class="error">{{ fieldErrors.state }}</span>
         </div>
       </div>

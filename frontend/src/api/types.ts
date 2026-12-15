@@ -94,3 +94,9 @@ export interface HomeownerQuote extends Quote {
 export interface InstallerQuote extends Quote {
   project: InstallerProject
 }
+
+/** A US state as served by GET /reference/us-states (the backend owns this list). */
+export interface UsState {
+  code: string
+  name: string
+}
