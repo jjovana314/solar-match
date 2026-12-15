@@ -55,6 +55,7 @@ async function submit() {
     </div>
     <form class="card form" @submit.prevent="submit">
       <div v-if="error" class="alert alert-error" role="alert">{{ error }}</div>
+      <p class="form-note"><span class="req" aria-hidden="true">*</span> Required field</p>
 
       <div class="field" :class="{ 'has-error': fieldErrors.street_address }">
         <label for="street">Street address</label>

@@ -39,6 +39,7 @@ const err = (field: string) => props.errors?.[field]
 
 <template>
   <form class="form" @submit.prevent="onSubmit">
+    <p class="form-note"><span class="req" aria-hidden="true">*</span> Required field</p>
     <div class="form-row">
       <div class="field" :class="{ 'has-error': err('system_size_kw') }">
         <label for="q-size">System size (kW)</label>

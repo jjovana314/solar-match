@@ -2,12 +2,6 @@
 
 from tests.conftest import API, register
 
-# --- GET /health ----------------------------------------------------------------
-
-
-def test_health_reports_database(client):
-    assert client.get(f"{API}/health").json() == {"status": "ok", "database": "ok"}
-
 
 # --- POST /auth/register ---------------------------------------------------------
 

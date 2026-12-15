@@ -106,6 +106,7 @@ async function submit() {
 
       <form class="form" novalidate @submit.prevent="submit">
         <div v-if="error" class="alert alert-error" role="alert">{{ error }}</div>
+        <p class="form-note"><span class="req" aria-hidden="true">*</span> Required field</p>
 
         <fieldset v-if="isRegister" class="field">
           <legend>I am a…</legend>

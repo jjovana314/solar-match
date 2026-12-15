@@ -452,3 +452,23 @@ a.list-row:hover .list-chevron {
     display: inline;
   }
 }
+
+/*
+ * Required fields: an asterisk after the label of any field whose control has the
+ * `required` attribute, so the marker always matches what the form enforces.
+ * Screen readers already announce "required", so the asterisk is hidden from them.
+ */
+.field:has(> :is(input, select, textarea)[required]) > label::after {
+  content: ' *' / '';
+  color: var(--danger);
+  font-weight: 600;
+}
+.form-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.form-note .req {
+  color: var(--danger);
+  font-weight: 600;
+}
