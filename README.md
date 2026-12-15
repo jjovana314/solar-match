@@ -92,4 +92,10 @@ npm run dev                            # http://localhost:5173
 
 The Vite dev server proxies `/api` to `http://localhost:8000`, so the frontend calls `/api/v1/...` without CORS setup in development.
 
+Tests (Vitest + Vue Test Utils, `fetch` is stubbed so no backend is needed):
+
+```bash
+npm run test:unit                      # watch mode; `npx vitest run` for a single run
+```
+
 Other scripts: `npm run build`, `npm run lint`, `npm run format`, `npm run type-check`.
