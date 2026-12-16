@@ -30,7 +30,7 @@ async function submit() {
       street_address: form.street_address,
       zip_code: form.zip_code.trim(),
       state: form.state,
-      monthly_bill: String(form.monthly_bill ?? ''), // sent as an exact decimal string
+      monthly_bill: String(form.monthly_bill ?? ''), // exact decimal string
       roof_type: form.roof_type as RoofType,
       note: form.note.trim() || null,
     })
