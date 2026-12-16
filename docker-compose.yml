@@ -32,6 +32,7 @@ services:
       DATABASE_URL: postgresql+psycopg://solar_match:${POSTGRES_PASSWORD}@db:5432/solar_match
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
       CORS_ORIGINS: http://localhost:8080
+      SEED_DEMO_DATA: "true"  # demo logins from the README; set to false to start empty
     depends_on:
       db:
         condition: service_healthy

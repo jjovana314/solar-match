@@ -14,8 +14,10 @@ from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
 from alembic import command  # noqa: E402
-from app.db.session import engine  # noqa: E402
+from app.core.enums import UserRole  # noqa: E402
+from app.db.session import SessionLocal, engine  # noqa: E402
 from app.main import app  # noqa: E402
+from app.models import User  # noqa: E402
 
 API = "/api/v1"
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -103,3 +105,26 @@ def submit_quote(client, headers, project_id, **overrides) -> dict:
     res = client.post(f"{API}/projects/{project_id}/quotes", json={**QUOTE, **overrides}, headers=headers)
     assert res.status_code == 201, res.text
     return res.json()
+
+
+# --- Service-test helpers: work directly on a database session, no HTTP ----------
+
+
+@pytest.fixture
+def db():
+    with SessionLocal() as session:
+        yield session
+
+
+def make_user(db, role: UserRole) -> User:
+    n = next(_counter)
+    user = User(
+        email=f"{role.value}{n}@example.com",
+        hashed_password="not-used-in-service-tests",
+        full_name=f"{role.value.title()} {n}",
+        role=role,
+        company_name=f"Sunny Co {n}" if role == UserRole.INSTALLER else None,
+    )
+    db.add(user)
+    db.commit()
+    return user
