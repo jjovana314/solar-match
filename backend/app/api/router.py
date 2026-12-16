@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.routes import auth, health, projects, quotes, reference
+from app.api.routes import auth, projects, quotes, reference
 
 api_router = APIRouter()
 api_router.include_router(auth.router)

@@ -1,7 +1,6 @@
-"""Endpoints: /health, /auth/register, /auth/login, /auth/me."""
+"""Endpoints: /auth/register, /auth/login, /auth/me."""
 
 from tests.conftest import API, register
-
 
 # --- POST /auth/register ---------------------------------------------------------
 
