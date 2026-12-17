@@ -1,10 +1,15 @@
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, ForeignKey, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.enums import ProjectStatus, RoofType
 from app.db.base import Base, TimestampMixin, str_enum
+
+if TYPE_CHECKING:
+    from app.models.quote import Quote
+    from app.models.user import User
 
 
 class Project(TimestampMixin, Base):

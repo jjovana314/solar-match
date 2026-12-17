@@ -1,4 +1,5 @@
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, ForeignKey, Index, Integer, Numeric, String, Text, func, text
 from sqlalchemy.ext.hybrid import hybrid_property
@@ -7,6 +8,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core import money
 from app.core.enums import QuoteStatus
 from app.db.base import Base, TimestampMixin, str_enum
+
+if TYPE_CHECKING:
+    from app.models.project import Project
+    from app.models.user import User
 
 
 class Quote(TimestampMixin, Base):

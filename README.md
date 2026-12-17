@@ -65,7 +65,7 @@ New migration: `uv run alembic revision --autogenerate -m "describe change"`, th
 | | Command | Notes |
 | --- | --- | --- |
 | Backend tests | `cd backend && uv run pytest` | Needs a `solar_match_test` database (`createdb solar_match_test`, or set `TEST_DATABASE_URL`). The schema is built by running the real migrations. |
-| Backend lint | `cd backend && uv run ruff check . && uv run ruff format --check .` | |
+| Backend lint | `cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy` | Ruff for lint and formatting, mypy (with the Pydantic plugin) type-checks `app/`. |
 | Frontend tests | `cd frontend && npx vitest run` | Vitest + Vue Test Utils; `fetch` is stubbed, no backend needed. `npm run test:unit` for watch mode. |
 | Frontend lint | `cd frontend && npm run lint && npm run type-check` | oxlint + ESLint, `vue-tsc` (covers the tests too). |
 

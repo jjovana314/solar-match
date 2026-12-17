@@ -1,8 +1,14 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import CheckConstraint, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.enums import UserRole
 from app.db.base import Base, TimestampMixin, str_enum
+
+if TYPE_CHECKING:
+    from app.models.project import Project
+    from app.models.quote import Quote
 
 
 class User(TimestampMixin, Base):
